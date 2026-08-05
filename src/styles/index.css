@@ -1,0 +1,104 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color tokens: "Inspection Console" palette ---- */
+  --color-graphite-950: #0d1117;
+  --color-graphite-900: #141a23;
+  --color-graphite-800: #1c2531;
+  --color-graphite-700: #293544;
+  --color-graphite-600: #3c4a5c;
+
+  --color-steel-50: #f5f7fa;
+  --color-steel-100: #eceff3;
+  --color-steel-200: #dde3ea;
+  --color-steel-300: #c3ccd6;
+
+  --color-ink-900: #10161d;
+  --color-ink-700: #384454;
+  --color-ink-500: #64748b;
+
+  --color-signal-700: #1e4bb8;
+  --color-signal-600: #2b5fe0;
+  --color-signal-500: #3f74ee;
+  --color-signal-100: #e4ecfd;
+
+  --color-amber-600: #c9862b;
+  --color-amber-500: #e8a23d;
+  --color-amber-100: #fbeed9;
+
+  --color-pass-700: #157a45;
+  --color-pass-600: #1e9e5a;
+  --color-pass-100: #dcf5e6;
+
+  --color-fail-700: #b32e2e;
+  --color-fail-600: #dc3b3b;
+  --color-fail-100: #fbe1e1;
+
+  /* ---- Type tokens ---- */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", monospace;
+
+  /* ---- Radius / shadow tokens ---- */
+  --radius-panel: 10px;
+  --shadow-panel: 0 1px 2px rgba(13, 17, 23, 0.06), 0 8px 24px -12px rgba(13, 17, 23, 0.18);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-steel-50);
+    color: var(--color-ink-900);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-signal-100);
+    color: var(--color-signal-700);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
+
+  /* Diagonal inspection hatch — used sparingly as a signature texture */
+  .hatch-panel {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-graphite-600);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
